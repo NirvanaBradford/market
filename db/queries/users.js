@@ -13,3 +13,18 @@ export async function createUsers(username, password) {
   } = await db.query(sql, [username, hashedPassword]);
   return users;
 }
+
+export async function getUsernameAndPassword(username, password) {
+  const sql = `
+    SELECT * FROM users WHERE username = $1
+    `;
+  const {
+    rows: [user],
+  } = await db.query(sql, [username]);
+  if (!user) return null;
+
+  const isValid = await bcrypt.compare(password, user.password);
+  if (!isValid) return null;
+
+  return user;
+}
