@@ -4,7 +4,10 @@ import { createOrders, getOrder, getOrders } from "#db/queries/orders";
 import getUserFromToken from "#middleware/getUserFromToken";
 import requireBody from "#middleware/requireBody";
 import requireUser from "#middleware/requireUser";
-import { createOrdersProducts } from "#db/queries/orders-products";
+import {
+  createOrdersProducts,
+  getProductByOrderId,
+} from "#db/queries/orders-products";
 import { getProduct } from "#db/queries/products";
 
 const router = express.Router();
@@ -72,3 +75,20 @@ router.post(
     res.status(201).json(orderProduct);
   }
 );
+
+router.get("/:id/products", requireUser, async (req, res) => {
+  const orderId = Number(req.params.id);
+
+  const order = await getOrder(orderId);
+
+  if (!order) {
+    return res.status(404).json({ error: "order not found" });
+  }
+
+  if (order.user_id !== req.user.id) {
+    return res.status(403).json({ error: "Forbidden: Not your order" });
+  }
+
+  const ordersProducts = await getProductByOrderId(orderId);
+  res.status(200).json(ordersProducts);
+});
