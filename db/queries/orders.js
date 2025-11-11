@@ -11,3 +11,11 @@ export async function createOrders(date, note, userId) {
   } = await db.query(sql, [date, note, userId]);
   return orders;
 }
+
+export async function getOrders() {
+  const sql = `
+  SELECT * FROM orders;
+  `;
+  const { rows: orders } = await db.query(sql);
+  return orders;
+}
