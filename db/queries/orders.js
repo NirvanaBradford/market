@@ -19,3 +19,11 @@ export async function getOrders() {
   const { rows: orders } = await db.query(sql);
   return orders;
 }
+
+export async function getOrder(id) {
+  const sql = `
+  SELECT * FROM orders WHERE id = $1;
+  `;
+  const { rows } = await db.query(sql, [id]);
+  return rows[0];
+}
