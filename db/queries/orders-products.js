@@ -1,6 +1,6 @@
 import db from "#db/client";
 
-export async function createOrdersProducts(order_id, product_id, quantity) {
+export async function createOrdersProducts(orderId, productId, quantity) {
   const sql = `
     INSERT INTO orders_products (order_id, product_id, quantity)
     VALUES ($1, $2, $3)
@@ -8,6 +8,6 @@ export async function createOrdersProducts(order_id, product_id, quantity) {
     `;
   const {
     rows: [orderProduct],
-  } = await db.query(sql, [order_id, product_id, quantity]);
+  } = await db.query(sql, [orderId, productId, quantity]);
   return orderProduct;
 }
